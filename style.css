@@ -1,0 +1,349 @@
+/* naluconcepcion.com
+   type:   Karla (everything you read) + Inconsolata (section labels, dates)
+   colors: neutral — linen paper, ink, greys */
+
+@font-face {
+  font-family: "Karla";
+  src: url("/assets/fonts/karla.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Karla";
+  src: url("/assets/fonts/karla-italic.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inconsolata";
+  src: url("/assets/fonts/inconsolata.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #f7f2e9;        /* linen */
+  --fg: #1f2427;        /* ink            14.0:1 */
+  --muted: #545b60;     /* captions        6.2:1 */
+  --stamp: #6b6f72;     /* dates + hover: warm grey */
+  --rule: #e6dccb;
+  --underline: #e3b7a3;
+  --sans: "Karla", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Inconsolata", ui-monospace, Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 17px; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-weight: 400;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+
+::selection { background: var(--stamp); color: var(--bg); }
+
+main { margin: 0 auto; padding: 6rem 1.5rem 5rem; }
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.22em;
+  transition: color 0.15s, text-decoration-color 0.15s;
+}
+a:hover { color: var(--fg); text-decoration-color: var(--muted); }
+
+p { margin: 0 0 1rem; text-wrap: pretty; }
+
+.stamp {
+  color: var(--stamp);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 400;
+}
+
+/* ---------- home ---------- */
+
+.name {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.name .bang { color: inherit; }
+
+h2 {
+  margin: 0 0 0.75rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+}
+
+.list { list-style: none; padding: 0; margin: 0; }
+.list li { margin: 0 0 0.3rem; font-size: 1rem; }
+
+/* one screen, no scrolling: on wide screens the type scales with window height */
+@media (min-width: 52.01rem) {
+  html { font-size: clamp(13px, 2.15vh, 17.5px); }
+}
+
+.home {
+  max-width: 68rem;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 1rem 2.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+  grid-template-areas:
+    "left  lists"
+    "sign  lists";
+  grid-template-rows: auto auto;
+  column-gap: 4.5rem;
+  align-content: center;
+}
+.home > .left  { grid-area: left; align-self: start; }
+.home > .lists { grid-area: lists; align-self: start; }
+.home .left section + section { margin-top: 1.6rem; }
+
+/* playlist covers */
+.covers {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.1rem 1.2rem;
+}
+.covers li { display: flex; flex-direction: column; min-width: 0; }
+.covers .cover {
+  display: block;
+  aspect-ratio: 1;
+  margin-bottom: 0.45rem;
+  background: var(--rule);
+  overflow: hidden;
+  border-radius: 2px;
+}
+.covers .cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+.covers .cover:hover img { transform: scale(1.025); }
+.covers .title {
+  margin-top: 0.05rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.covers .caption {
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-style: italic;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+/* narrow screens: one column */
+@media (max-width: 52rem) {
+  html { font-size: 16.5px; }
+  .home { display: block; min-height: 0; padding: 2.5rem 1.4rem 3rem; }
+  .home .left section, .home .lists { margin-top: 2rem; }
+  .home .left section:first-child { margin-top: 0; }
+  .covers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 1rem; }
+  .covers .title { font-size: 1rem; }
+  .covers .caption { font-size: 0.88rem; }
+}
+
+/* ---------- writing pages: the body keeps the original docs' form ---------- */
+
+/* letters sit dead centre of the window, both ways */
+main.doc {
+  max-width: calc(624px + 3rem);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 3rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.doc-title {
+  margin: 0 0 1rem;
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.doc-context { margin: -2.4rem 0 3rem; }
+
+.doc-body {
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 15px;      /* 11pt */
+  line-height: 1.15;
+  color: var(--fg);
+}
+.doc-body p { margin: 0; white-space: pre-wrap; }
+.doc-body p.gap { height: 1.15em; }
+.doc-body .center { text-align: center; }
+.doc-body p { text-align: center; }
+.doc-body .tnr { font-family: "Times New Roman", Times, serif; }
+.doc-body .tiny { font-size: 5pt; }
+.doc-body a { color: inherit; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
+
+
+
+/* 404 */
+.lost-note { margin: 0; color: var(--muted); text-align: center; }
+.lost-note a { text-decoration-color: var(--muted); }
+
+/* letter-style sign-off, bottom of the left column */
+.signoff { grid-area: sign; align-self: end; margin-top: 2rem; line-height: 1.35; }
+.signoff p { margin: 0; }
+.signoff .valediction { color: var(--muted); font-size: 0.9rem; font-style: italic; }
+.signoff .sig { font-size: 1.05rem; font-weight: 600; line-height: 1.25; }
+@media (max-width: 52rem) { .signoff { margin-top: 2.5rem; text-align: right; } }
+
+/* page title for screen readers / search only */
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+
+/* letters close like the home page: title as the valediction, "nc" signed (and linking home) */
+/* the letter block is exactly as wide as its longest line, so the sign-off ends flush with the text */
+.letter { width: fit-content; max-width: 100%; margin: 0 auto; }
+.doc-signoff { margin-top: 2.6rem; text-align: right; }
+.signoff .sig a { text-decoration: none; }
+.signoff .sig a:hover { text-decoration: underline; text-decoration-color: var(--muted); }
+
+/* fist bump ! — a button dressed as text; each press sends up an ascii snail, turtle or spaceman */
+.fistbump {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.22em;
+  transition: color 0.15s, text-decoration-color 0.15s;
+}
+.fistbump:hover { color: var(--fg); text-decoration-color: var(--muted); }
+.fistbump:active { transform: translateY(1px); }
+/* the drawings are black & grey: change these to recolour every drawing at once,
+   or change a span's class inside assets/bumps/<name>.html to recolour one character */
+:root {
+  --bump-pink: var(--fg);
+  --bump-blue: #7d8387;
+  --bump-ink: var(--fg);
+  --bump-green: #7d8387;
+  /* everything else: bubbles, the heart, dust, the turtle's puddle, the snail's slime */
+  --fx-blue: #0a6bff;
+  --fx-pink: #ff2da0;
+  --fx-dust: #a9a39a;
+  --fx-puddle: #3d7fc4;
+  --fx-puddle-edge: #7f9db3;
+  --fx-slime: #5e9a7b;
+  /* the spaceman's flag */
+  --flag-red: #b22234;
+  --flag-white: #ffffff;
+  --flag-blue: #3c3b6e;
+}
+.bump-art {
+  margin: 0;
+  font-family: "Courier New", Courier, monospace;   /* the drawings were made for courier's proportions */
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1;
+  white-space: pre;
+  color: var(--bump-ink);
+}
+.bump-art .pink { color: var(--bump-pink); }
+.bump-art .blue { color: var(--bump-blue); }
+.bump-art .ink { color: var(--bump-ink); }
+.bump-art .green { color: var(--bump-green); }
+/* the turtle's shell: hexagons in greens, with dark seams */
+.bump-art .shell-seam { color: #12321b; }
+.bump-art .shell-1 { color: #236b2e; }
+.bump-art .shell-2 { color: #3f8a2c; }
+.bump-art .shell-3 { color: #64a23a; }
+.bump-art .shell-4 { color: #217a52; }
+/* the snail's shell: a spiral of browns and beiges */
+.bump-art .snail-1 { color: #2a160a; }
+.bump-art .snail-2 { color: #5a3014; }
+.bump-art .snail-3 { color: #8a5626; }
+.bump-art .snail-4 { color: #b8884a; }
+/* no cream outline on the shells: it washes out such small coloured characters */
+.bump-sprite [class^="shell-"], .bump-sprite [class^="snail-"] { text-shadow: none; }
+/* the stage the fist bump draws on, frame by frame (assets/fistbump.js): the drawing, with effects on top */
+.bump-stage {
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.bump-stage.on { opacity: 1; }
+.bump-stage.bump-still { animation: bump-fade 1.8s ease forwards; }
+@keyframes bump-fade { 0%, 100% { opacity: 0; } 20%, 75% { opacity: 1; } }
+.bump-stage pre { position: absolute; left: 0; top: 0; }
+.bump-sprite { text-shadow: 0 0 1px var(--bg), 0 0 2px var(--bg); }   /* a cream outline so it reads over the covers */
+.bump-ground i, .bump-fx i, .bump-puddle i {
+  display: inline-block;
+  width: .6em;
+  height: 1em;
+  text-align: center;
+  font-style: normal;
+  transform: scale(var(--s, 1));
+}
+.fx-blue { color: var(--fx-blue); }
+.fx-pink { color: var(--fx-pink); }
+.fx-dust { color: var(--fx-dust); }
+.fx-puddle { color: var(--fx-puddle); }
+.fx-puddle-edge { color: var(--fx-puddle-edge); }
+.fx-slime { color: var(--fx-slime); }
+.fx-pole { color: #6b6f72; }
+.star-red { color: #c8202f; }
+.star-white { color: #ffffff; text-shadow: 0 0 1px rgba(0, 0, 0, .55); }
+.star-blue { color: #2a3f9c; }
+.fl-pink { color: #ff5fa8; }
+.fl-blue { color: #3f86ff; }
+.fl-green { color: #35a25a; }
+.fx-moon { color: #8d887f; }
+.fx-moon-dust { color: #b8b2a7; }
+/* the spaceman's flag: ascii, coloured per character */
+.bump-flag .flag-red { color: var(--flag-red); }
+.bump-flag .flag-white { color: var(--flag-white); text-shadow: 0 0 .6px rgba(0, 0, 0, .45); }   /* so white reads on cream */
+.bump-flag .flag-blue { color: var(--flag-blue); }
+.bump-flag .flag-star { color: var(--flag-white); }
+/* a playlist cover the turtle bonks into */
+.covers .cover.bump-hit { animation: bump-hit .45s cubic-bezier(.3, .7, .4, 1); }
+@keyframes bump-hit {
+  0%   { transform: none; }
+  25%  { transform: translateX(-5px) rotate(-2.5deg); }
+  55%  { transform: translateX(2px) rotate(1deg); }
+  100% { transform: none; }
+}
+/* opening a drawing's .html file on its own */
+.bump-preview { margin: 0; min-height: 100vh; display: grid; place-items: center; }
+.bump-preview .bump-art { font-size: 8px; }
